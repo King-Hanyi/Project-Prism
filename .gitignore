@@ -1,0 +1,14 @@
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 🛡️ 核心安全：忽略密钥文件 (绝对不能上传)
+.streamlit/secrets.toml
+
+# IDE 配置文件 (忽略 .idea 文件夹)
+.idea/
+.vscode/
+
+# 系统杂项
+.DS_Store
+Thumbs.db

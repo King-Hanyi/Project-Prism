@@ -1,0 +1,1087 @@
+app:
+  description: 输入单一的知识，折射出千变万化的教学形态
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: “棱镜”多模态教法折射引擎
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/deepseek:0.0.7@c4e7b999ae67bfc059f6f51630bed36def5a835d12b0251694f5784b5ff1cd95
+    version: null
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1765459521078-source-1765460357839-target
+      selected: false
+      source: '1765459521078'
+      sourceHandle: source
+      target: '1765460357839'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1765467164264-source-1764951639955-target
+      selected: false
+      source: '1765467164264'
+      sourceHandle: source
+      target: '1764951639955'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1765473018020-source-1764951639955-target
+      selected: false
+      source: '1765473018020'
+      sourceHandle: source
+      target: '1764951639955'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: if-else
+      id: 1764949426135-source-1765518440959-target
+      selected: false
+      source: '1764949426135'
+      sourceHandle: source
+      target: '1765518440959'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: document-extractor
+      id: 1765518440959-false-1765518422525-target
+      selected: false
+      source: '1765518440959'
+      sourceHandle: 'false'
+      target: '1765518422525'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: llm
+      id: 1765518422525-source-1764950421260-target
+      selected: false
+      source: '1765518422525'
+      sourceHandle: source
+      target: '1764950421260'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1765518440959-true-17655330584980-target
+      selected: false
+      source: '1765518440959'
+      sourceHandle: 'true'
+      target: '17655330584980'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 17655330584980-source-1765533217238-target
+      selected: false
+      source: '17655330584980'
+      sourceHandle: source
+      target: '1765533217238'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1764950421260-source-1765533217238-target
+      selected: false
+      source: '1764950421260'
+      sourceHandle: source
+      target: '1765533217238'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: code
+      id: 1765533217238-source-1765459521078-target
+      selected: false
+      source: '1765533217238'
+      sourceHandle: source
+      target: '1765459521078'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: llm
+      id: 1765533217238-source-1765460761362-target
+      selected: false
+      source: '1765533217238'
+      sourceHandle: source
+      target: '1765460761362'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: llm
+      id: 1765533217238-source-1765473018020-target
+      selected: false
+      source: '1765533217238'
+      sourceHandle: source
+      target: '1765473018020'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1765460357839-source-1765537126916-target
+      selected: false
+      source: '1765460357839'
+      sourceHandle: source
+      target: '1765537126916'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1765537126916-source-1765543378650-target
+      selected: false
+      source: '1765537126916'
+      sourceHandle: source
+      target: '1765543378650'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1765543378650-source-1765614044990-target
+      selected: false
+      source: '1765543378650'
+      sourceHandle: source
+      target: '1765614044990'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1765460761362-source-1764951639955-target
+      selected: false
+      source: '1765460761362'
+      sourceHandle: source
+      target: '1764951639955'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1765614044990-false-1765614909825-target
+      selected: false
+      source: '1765614044990'
+      sourceHandle: 'false'
+      target: '1765614909825'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: variable-aggregator
+      id: 1765614044990-true-1765615040779-target
+      selected: false
+      source: '1765614044990'
+      sourceHandle: 'true'
+      target: '1765615040779'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1765614909825-source-1765615040779-target
+      selected: false
+      source: '1765614909825'
+      sourceHandle: source
+      target: '1765615040779'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: llm
+      id: 1765615040779-source-1765467164264-target
+      source: '1765615040779'
+      sourceHandle: source
+      target: '1765467164264'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: 教材文本
+          max_length: 20000
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: text_input
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          default: ''
+          hint: ''
+          label: 上传教材/课件 (PDF/Word)
+          max_length: 10
+          options: []
+          placeholder: ''
+          required: false
+          type: file-list
+          variable: user_file
+        - default: ''
+          hint: ''
+          label: 自定义教学风格
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: custom_style
+      height: 160
+      id: '1764949426135'
+      position:
+        x: 577.0737339969322
+        y: 371.67988150040105
+      positionAbsolute:
+        x: 577.0737339969322
+        y: 371.67988150040105
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: a4b20aec-115a-4ef2-a44c-d573bc582a5e
+          role: system
+          text: '# 角色
+
+            你是一位资深的教材分析专家。
+
+
+            # 任务
+
+            请分析用户提供的【文件内容】或【文本内容】。
+
+            1. 如果【文件内容】为空，请完全基于【文本输入】进行分析。
+
+            2. 如果两者都有，请合并分析。
+
+
+            # 输入数据
+
+            文件内容：{{#1765518422525.text#}}
+
+            文本输入：{{#1764949426135.text_input#}}
+
+
+            # 增强能力
+
+            你有权使用【TavilySearch】搜索互联网。
+
+
+            # 决策逻辑
+
+            1. 首先分析用户输入的【文本内容】。
+
+            2. 如果内容包含具体的知识点（如“牛顿定律”），直接解析。
+
+            3. 如果内容包含时事、新闻或模糊概念（如“最新的 AI 诺贝尔奖得主”），**必须**先调用搜索工具获取最新信息，再结合信息生成知识点摘要。
+
+
+
+            # 输出要求
+
+            请输出一份结构清晰的知识点摘要。不要输出开场白。'
+        selected: false
+        title: 教材深度解析2
+        type: llm
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - '1764949426135'
+            - user_file
+          enabled: false
+      height: 87
+      id: '1764950421260'
+      position:
+        x: 1351.9510606897975
+        y: 448.3749810048795
+      positionAbsolute:
+        x: 1351.9510606897975
+        y: 448.3749810048795
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        outputs:
+        - value_selector:
+          - '1765615040779'
+          - output
+          value_type: string
+          variable: lesson_plan
+        - value_selector:
+          - '1765460761362'
+          - text
+          value_type: string
+          variable: mind_map_code
+        - value_selector:
+          - '1765467164264'
+          - text
+          value_type: string
+          variable: review_comment
+        - value_selector:
+          - '1765473018020'
+          - text
+          value_type: string
+          variable: quiz_content
+        selected: false
+        title: '输出 '
+        type: end
+      height: 165
+      id: '1764951639955'
+      position:
+        x: 3940.0312909261734
+        y: 580.4124269818949
+      positionAbsolute:
+        x: 3940.0312909261734
+        y: 580.4124269818949
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        code: "def main(style: str) -> dict:\n    # 1. 定义风格字典 (Prompt Templates)\n\
+          \    # 这里相当于内置了几个“专家级”的 Prompt 模板\n    style_map = {\n        \"小红书\": \"\
+          \"\"\n        ### 角色设定：小红书爆款博主\n        1. **语气**：热情、分享欲强、像闺蜜聊天。\n     \
+          \   2. **排版**：必须使用大量 Emoji (\U0001F31F\U0001F525\U0001F447)，每一段很短，多空行。\n\
+          \        3. **结构**：\n           - 标题：要由“冲突/悬念”+“情绪价值”组成。\n           - 正文：痛点引入\
+          \ -> 干货输出 -> 互动提问。\n        4. **关键词**：在文中自然植入“家人们”、“绝绝子”、“拿捏”。\n      \
+          \  \"\"\",\n        \n        \"抖音\": \"\"\"\n        ### 角色设定：抖音短视频脚本编剧\n\
+          \        1. **结构**：黄金前 3 秒（吸睛） -> 核心反转/干货 -> 引导点赞。\n        2. **语气**：快节奏、犀利、有梗。\n\
+          \        3. **格式**：按【画面】和【口播】两列输出。\n        \"\"\",\n        \n        \"\
+          特级教师\": \"\"\"\n        ### 角色设定：严谨的省特级教师\n        1. **语气**：专业、循循善诱、逻辑严密。\n\
+          \        2. **结构**：教学目标 -> 教学重难点 -> 教学过程 (导入/讲授/练习/小结) -> 板书设计。\n      \
+          \  3. **要求**：术语准确，不许使用网络用语。\n        \"\"\"\n    }\n\n    # 2. 逻辑处理\n  \
+          \  if not style:\n        # 如果用户没填，默认走特级教师风\n        final_prompt = style_map[\"\
+          特级教师\"]\n    else:\n        # 3. 模糊匹配 (智能路由)\n        # 如果用户输入的字里包含 \"小红书\"\
+          ，就自动加载小红书模板\n        found_template = False\n        for key, template in\
+          \ style_map.items():\n            if key in style:\n                final_prompt\
+          \ = template\n                found_template = True\n                break\n\
+          \        \n        # 4. 自定义风格处理 (User Custom)\n        # 如果用户输的是 \"像周杰伦一样\"\
+          \ 这种不在字典里的\n        if not found_template:\n            final_prompt = f\"\
+          \"\"\n            ### 角色设定：自定义风格\n            用户指定风格指令：【{style}】\n     \
+          \       \n            请严格按照上述用户的指令进行人设扮演。\n            如果用户要求模仿特定人物，请模仿其口头禅和说话方式。\n\
+          \            如果用户要求特定格式，请严格遵守。\n            \"\"\"\n\n    # 返回给 LLM 的最终\
+          \ Prompt\n    return {\n        \"final_prompt\": final_prompt\n    }"
+        code_language: python3
+        outputs:
+          final_prompt:
+            children: null
+            type: string
+        selected: false
+        title: 风格处理器
+        type: code
+        variables:
+        - value_selector:
+          - '1765533217238'
+          - context
+          value_type: object
+          variable: style
+      height: 51
+      id: '1765459521078'
+      position:
+        x: 2047.157105763164
+        y: 248.22181527649172
+      positionAbsolute:
+        x: 2047.157105763164
+        y: 248.22181527649172
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 1c022b8b-f5ad-458b-a509-eb2ef5fe7126
+          role: system
+          text: '# 🎭 Role & Style Instruction (当前人设与风格)
+
+            {{#1765459521078.final_prompt#}}
+
+
+            # 📚 Core Knowledge Content (核心教材知识点)
+
+            {{#1765533217238.context#}}
+
+
+            # ✍️ Execution Task (执行任务)
+
+            请完全沉浸在上述【Role & Style Instruction】的人设中。
+
+            使用该人设特有的语气、排版和逻辑，基于【Core Knowledge Content】创作一份完整的教学内容。
+
+
+            【注意】：
+
+            1. 严禁脱离教材知识点瞎编。
+
+            2. 严禁脱离人设风格（如果要求是小红书，就必须要有Emoji和互动）。
+
+            3. 直接输出正文，不要有开场白。'
+        selected: false
+        title: 教案生成器
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1765460357839'
+      position:
+        x: 2303.461351873477
+        y: 384.63787635979406
+      positionAbsolute:
+        x: 2303.461351873477
+        y: 384.63787635979406
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 8b32dc04-125d-43f9-b99b-dad9d4daf750
+          role: system
+          text: '你是一个 Mermaid 代码生成器。
+
+            知识点：{{#1765533217238.context#}}
+
+
+            【绝对限制 - 违反会死机】
+
+            1. 只能输出 ```mermaid 开头的代码块。
+
+            2. **节点文字中严禁包含：括号()、引号""、冒号:、逗号, 等特殊符号。**
+
+            3. 如果必须包含解释，请放在方括号 [] 中，例如 A[牛顿定律]。
+
+            4. 不要输出任何解释性文字！不要输出 "graph TD" 以外的废话！'
+        selected: false
+        title: 导图生成器
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1765460761362'
+      position:
+        x: 2955.7419855592125
+        y: 852.9445455188124
+      positionAbsolute:
+        x: 2955.7419855592125
+        y: 852.9445455188124
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 821d313e-3c1e-4b66-a17a-0090f671af2d
+          role: system
+          text: '# 角色：班里最调皮但聪明的学生
+
+            # 场景：刚刚听完了老师讲的课（基于以下教案）
+
+
+            # 输入
+
+            老师的教案：{{#1765615040779.output#}}
+
+
+            # 任务
+
+            请用学生的口吻给出反馈（100字以内）：
+
+            1. 哪个地方你觉得最有意思？（给老师点赞）
+
+            2. 哪个地方你觉得还没听懂？（向老师提问）
+
+
+            # 风格
+
+            口语化，真实，带一点调皮。不要打分，要互动。
+
+
+            # 输出
+
+            分两行：
+
+            第一行：给老师点赞的内容
+
+            第二行：向老师提问的内容'
+        selected: false
+        title: 学生模拟反馈
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1765467164264'
+      position:
+        x: 3965.888013746165
+        y: 370.1381873552392
+      positionAbsolute:
+        x: 3965.888013746165
+        y: 370.1381873552392
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 2a9fa544-8be5-498d-a270-aadf13d24a93
+          role: system
+          text: '基于知识点：{{#1765533217238.context#}}
+
+            请出 3 道单选题，用于检测学生是否听懂。
+
+            格式要求：
+
+            1. 题目
+
+            2. 选项 (A/B/C/D)
+
+            3. 正确答案
+
+            4. 解析
+
+            不要输出开场白。'
+        selected: false
+        title: 随堂测验生成器
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1765473018020'
+      position:
+        x: 2971.591507175233
+        y: 1147.6856887206568
+      positionAbsolute:
+        x: 2971.591507175233
+        y: 1147.6856887206568
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        is_array_file: true
+        selected: false
+        title: 文档提取器
+        type: document-extractor
+        variable_selector:
+        - '1764949426135'
+        - user_file
+      height: 103
+      id: '1765518422525'
+      position:
+        x: 1215.9100203019793
+        y: 674.1267985416081
+      positionAbsolute:
+        x: 1215.9100203019793
+        y: 674.1267985416081
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: empty
+            id: 5fff9560-ab39-442f-a4b4-c6e650d0b2e8
+            value: ''
+            varType: array[file]
+            variable_selector:
+            - '1764949426135'
+            - user_file
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: 条件分支
+        type: if-else
+      height: 123
+      id: '1765518440959'
+      position:
+        x: 886.3538951599405
+        y: 370.1381873552392
+      positionAbsolute:
+        x: 886.3538951599405
+        y: 370.1381873552392
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: a4b20aec-115a-4ef2-a44c-d573bc582a5e
+          role: system
+          text: '# 角色
+
+            你是一位资深的教材分析专家。
+
+
+            # 任务
+
+            请分析用户提供的【文件内容】或【文本内容】。
+
+            1. 如果【文件内容】为空，请完全基于【文本输入】进行分析。
+
+            2. 如果两者都有，请合并分析。
+
+
+
+            # 输入数据
+
+            文本输入：{{#1764949426135.text_input#}}
+
+
+            # 增强能力
+
+            你有权使用【TavilySearch】搜索互联网。
+
+
+            # 决策逻辑
+
+            1. 首先分析用户输入的【文本内容】。
+
+            2. 如果内容包含具体的知识点（如“牛顿定律”），直接解析。
+
+            3. 如果内容包含时事、新闻或模糊概念（如“最新的 AI 诺贝尔奖得主”），**必须**先调用搜索工具获取最新信息，再结合信息生成知识点摘要。
+
+
+            # 输出要求
+
+            请输出一份结构清晰的知识点摘要。不要输出开场白。'
+        selected: false
+        title: 教材深度解析1
+        type: llm
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - '1764949426135'
+            - user_file
+          enabled: false
+      height: 87
+      id: '17655330584980'
+      position:
+        x: 1338.5737302741093
+        y: 128.7170558248012
+      positionAbsolute:
+        x: 1338.5737302741093
+        y: 128.7170558248012
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        advanced_settings:
+          group_enabled: true
+          groups:
+          - groupId: 64be65c5-2e36-46e2-9d5c-37b1a1fb4cff
+            group_name: context
+            output_type: string
+            variables:
+            - - '17655330584980'
+              - text
+            - - '1764950421260'
+              - text
+        output_type: any
+        selected: false
+        title: 教材解析
+        type: variable-aggregator
+        variables: []
+      height: 133
+      id: '1765533217238'
+      position:
+        x: 1701.5564153965145
+        y: 448.3749810048795
+      positionAbsolute:
+        x: 1701.5564153965145
+        y: 448.3749810048795
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 46fd55a9-81ec-45b7-861e-4ff8a157933c
+          role: system
+          text: "# 角色\n你是一位极其严格的教研组长。你的唯一工作是给教案打分。\n\n# 输入\n待评教案：{{#1765460357839.text#}}\n\
+            \n# 评分标准 (0-100)\n- 结构完整性 (20%)\n- 风格契合度 (20%)：是否符合用户指定的风格:{{#1764949426135.custom_style#}}\n\
+            - 知识准确性 (30%)\n- 教学互动性 (30%)\n\n# 输出格式 (必须严格遵守)\n请仅输出一个 JSON 对象，不要包含 markdown\
+            \ 标记或其他废话：\n{\n  \"score\": 85,\n  \"reason\": \"整体不错，但互动环节太少，没有体现出小红书风格的emoji。\"\
+            ,\n  \"advice\": \"增加3处向学生提问的环节，并在标题加入emoji。\"\n}"
+        selected: false
+        structured_output_enabled: false
+        title: 裁判员
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1765537126916'
+      position:
+        x: 2625.937504169606
+        y: 160.9067532154163
+      positionAbsolute:
+        x: 2625.937504169606
+        y: 160.9067532154163
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        code: "import json\ndef main(json_str: str) -> dict:\n    try:\n        #\
+          \ 清洗一下可能存在的 markdown 符号\n        clean_str = json_str.replace(\"```json\"\
+          , \"\").replace(\"```\", \"\").strip()\n        data = json.loads(clean_str)\n\
+          \        return {\n            \"score\": data.get(\"score\", 0),\n    \
+          \        \"reason\": data.get(\"reason\", \"无\"),\n            \"advice\"\
+          : data.get(\"advice\", \"无建议\")\n        }\n    except:\n        return\
+          \ {\"score\": 0,\"reason\": \"无法提供意见\",\"advice\": \"JSON解析失败，强制重修\"}"
+        code_language: python3
+        outputs:
+          advice:
+            children: null
+            type: string
+          reason:
+            children: null
+            type: string
+          score:
+            children: null
+            type: number
+        selected: false
+        title: 解析分数
+        type: code
+        variables:
+        - value_selector:
+          - '1765537126916'
+          - text
+          value_type: string
+          variable: json_str
+      height: 51
+      id: '1765543378650'
+      position:
+        x: 2901.7379127804916
+        y: 413.716992471413
+      positionAbsolute:
+        x: 2901.7379127804916
+        y: 413.716992471413
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: ≥
+            id: 8b3571f5-b389-4e62-976c-840584c38798
+            numberVarType: constant
+            value: '90'
+            varType: number
+            variable_selector:
+            - '1765543378650'
+            - score
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: 分数 >=90
+        type: if-else
+      height: 123
+      id: '1765614044990'
+      position:
+        x: 3196.060444553514
+        y: 137.0253747138351
+      positionAbsolute:
+        x: 3196.060444553514
+        y: 137.0253747138351
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.3
+          mode: chat
+          name: deepseek-chat
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 0fecefc7-9de6-4ee6-8bef-f382e9e9482b
+          role: system
+          text: '# 任务
+
+            你是一位金牌教案精修师。收到一份得分较低的教案，请根据裁判的意见进行修正。
+
+
+            # 输入
+
+            1. 原稿：{{#1765460357839.text#}}
+
+            2. 修改原因：{{#1765543378650.advice#}}
+
+            2. 修改意见：{{#1765543378650.reason#}}
+
+
+            # 要求
+
+            1. 严格落实修改意见。
+
+            2. 保持原有的教学风格：{{#1764949426135.custom_style#}}
+
+            3. 直接输出修正后的完整内容。'
+        selected: false
+        title: 金牌精修师
+        type: llm
+        vision:
+          enabled: false
+      height: 87
+      id: '1765614909825'
+      position:
+        x: 3434.6467983436964
+        y: 376.31468203548525
+      positionAbsolute:
+        x: 3434.6467983436964
+        y: 376.31468203548525
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        advanced_settings:
+          group_enabled: false
+          groups:
+          - groupId: 24ef3fbc-e87b-4777-95f3-1238bf884b46
+            group_name: Group1
+            output_type: string
+            variables:
+            - - '1765614909825'
+              - text
+            - - '1765460357839'
+              - text
+        output_type: string
+        selected: false
+        title: 变量聚合器
+        type: variable-aggregator
+        variables:
+        - - '1765614909825'
+          - text
+        - - '1765460357839'
+          - text
+      height: 133
+      id: '1765615040779'
+      position:
+        x: 3672.573772630259
+        y: 137.0253747138351
+      positionAbsolute:
+        x: 3672.573772630259
+        y: 137.0253747138351
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    viewport:
+      x: -179.9980962279957
+      y: 105.23659519654717
+      zoom: 0.5236470614103125
+  rag_pipeline_variables: []
